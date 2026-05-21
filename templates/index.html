@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Weather App</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌦️ AI Weather App</h1>
+
+        <!-- SEARCH FORM -->
+        <form method="POST">
+
+            <input type="text" name="city" placeholder="Enter city name">
+
+            <button type="submit">Get Weather</button>
+
+        </form>
+
+        <!-- ERROR MESSAGE -->
+        {% if error %}
+
+        <p style="color: #ffdddd; margin-top: 15px; font-weight: bold;">
+
+            {{ error }}
+
+        </p>
+
+        {% endif %}
+
+        <!-- CURRENT WEATHER -->
+        {% if weather %}
+
+        <div class="weather-card">
+
+            <h2>📍 {{ weather.city }}</h2>
+
+            <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+
+            <h1 style="font-size: 45px; margin-top: 10px;">
+
+                {{ weather.temperature }}°C
+
+            </h1>
+
+            <p style="text-transform: capitalize;">
+
+                ☁️ {{ weather.description }}
+
+            </p>
+
+            <p>
+
+                💧 Humidity: {{ weather.humidity }}%
+
+            </p>
+
+            <p>
+
+                🌬️ Wind Speed: {{ weather.wind }} km/h
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <!-- FORECAST SECTION -->
+        {% if forecast %}
+
+        <h2 style="margin-top: 25px;">
+
+            📅 Forecast
+
+        </h2>
+
+        {% for item in forecast %}
+
+        <div class="weather-card">
+
+            <h3>
+
+                🌡️ {{ item.temp }}°C
+
+            </h3>
+
+            <p style="text-transform: capitalize;">
+
+                ☁️ {{ item.description }}
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
